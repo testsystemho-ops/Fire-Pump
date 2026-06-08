@@ -1,0 +1,25 @@
+{
+  "rules": {
+    "firepump-checklist": {
+      "records": {
+        ".read": true,
+        ".write": true,
+        ".indexOn": ["id"],
+        "$recordId": {
+          ".validate": "newData.hasChildren(['id', 'meta', 'items', 'savedAt'])",
+          "id":      { ".validate": "newData.isString() && newData.val().length <= 200" },
+          "meta": {
+            "branch":    { ".validate": "newData.isString() && newData.val().length <= 50" },
+            "month":     { ".validate": "newData.isString() && newData.val().length <= 10" },
+            "week":      { ".validate": "newData.isString() && newData.val().length <= 2" },
+            "date":      { ".validate": "newData.isString() && newData.val().length <= 12" },
+            "inspector": { ".validate": "newData.isString() && newData.val().length <= 100" }
+          },
+          "extra1":  { ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 2000)" },
+          "extra2":  { ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 2000)" },
+          "savedAt": { ".validate": "newData.isString()" }
+        }
+      }
+    }
+  }
+}
