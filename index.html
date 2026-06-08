@@ -102,6 +102,33 @@
              radial-gradient(ellipse 50% 50% at 50% 50%, rgba(20, 184, 166, 0.04), transparent 70%);
 }
 
+/* ============== MAKRO BRAND THEME ============== */
+[data-theme="makro"] {
+  --bg-primary: #fffbf2;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #fff6e0;
+  --bg-card: rgba(255, 255, 255, 0.92);
+  --bg-elevated: #ffffff;
+  --border: rgba(229, 0, 25, 0.14);
+  --border-strong: rgba(229, 0, 25, 0.4);
+  --text-primary: #1a1a1a;
+  --text-secondary: #4a4a4a;
+  --text-muted: #888888;
+  --accent: #E50019;
+  --accent-glow: rgba(229, 0, 25, 0.32);
+  --accent-soft: rgba(229, 0, 25, 0.06);
+  --success: #00875A;
+  --success-glow: rgba(0, 135, 90, 0.28);
+  --danger: #DE350B;
+  --danger-glow: rgba(222, 53, 11, 0.3);
+  --grid-line: rgba(229, 0, 25, 0.05);
+  --shadow: 0 20px 60px -20px rgba(229, 0, 25, 0.18);
+  --noise-opacity: 0.015;
+  --bg-mesh: radial-gradient(ellipse 90% 60% at 15% 0%, rgba(255, 203, 5, 0.22), transparent 60%),
+             radial-gradient(ellipse 70% 50% at 90% 100%, rgba(229, 0, 25, 0.08), transparent 60%),
+             radial-gradient(ellipse 50% 40% at 50% 50%, rgba(255, 203, 5, 0.05), transparent 70%);
+}
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 html { scroll-behavior: smooth; }
@@ -271,6 +298,7 @@ body::after {
 
 [data-theme="arctic"] .tab.active { color: #fff; }
 [data-theme="forest"] .tab.active { color: #0b1410; }
+[data-theme="makro"] .tab.active { color: #fff; }
 
 /* ============== THEME SWITCHER ============== */
 .theme-switcher {
@@ -302,6 +330,9 @@ body::after {
 }
 .theme-dot.forest {
   background: linear-gradient(135deg, #0b1410 50%, #fbbf24 50%);
+}
+.theme-dot.makro {
+  background: linear-gradient(135deg, #FFCB05 50%, #E50019 50%);
 }
 
 .theme-dot.active {
@@ -799,6 +830,7 @@ body::after {
 }
 [data-theme="arctic"] .btn-primary { color: #fff; }
 [data-theme="forest"] .btn-primary { color: #0b1410; }
+[data-theme="makro"] .btn-primary { color: #fff; }
 
 .btn-primary:hover {
   background: color-mix(in srgb, var(--accent) 85%, #000);
@@ -986,6 +1018,143 @@ body::after {
 .toast.show { transform: translateX(-50%) translateY(0); }
 
 .toast svg { width: 18px; height: 18px; color: var(--accent); }
+
+/* ============== FIREBASE SETUP MODAL ============== */
+.modal.fb-setup {
+  max-width: 560px;
+  padding: 26px 24px;
+}
+
+.fb-setup-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.fb-setup-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 60%, #000));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 8px 20px var(--accent-glow);
+}
+.fb-setup-icon svg { width: 24px; height: 24px; color: #fff; }
+
+.fb-setup h3 { font-size: 16px; margin: 0; }
+.fb-setup-sub {
+  font-size: 12px !important;
+  color: var(--text-muted) !important;
+  margin: 4px 0 0 !important;
+  line-height: 1.4;
+}
+
+.fb-status-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.fb-status-row .sync-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+.fb-status-row.online { color: var(--success); border-color: color-mix(in srgb, var(--success) 35%, transparent); background: color-mix(in srgb, var(--success) 8%, transparent); }
+.fb-status-row.online .sync-dot { background: var(--success); box-shadow: 0 0 0 4px color-mix(in srgb, var(--success) 20%, transparent); }
+.fb-status-row.offline { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 35%, transparent); background: color-mix(in srgb, var(--danger) 8%, transparent); }
+.fb-status-row.offline .sync-dot { background: var(--danger); }
+.fb-status-row.syncing { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+.fb-status-row.syncing .sync-dot { background: var(--accent); animation: spinDot 0.9s linear infinite; border-radius: 2px; }
+
+.fb-setup-steps { margin-bottom: 16px; }
+.fb-setup-steps details {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0;
+}
+.fb-setup-steps summary {
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  color: var(--text-primary);
+  user-select: none;
+}
+.fb-setup-steps summary::-webkit-details-marker { display: none; }
+.fb-setup-steps summary::after {
+  content: '▼';
+  float: right;
+  font-size: 9px;
+  color: var(--text-muted);
+  transition: transform 0.2s;
+}
+.fb-setup-steps details[open] summary::after { transform: rotate(180deg); }
+.fb-setup-steps ol {
+  margin: 0;
+  padding: 4px 14px 14px 32px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+.fb-setup-steps ol code,
+.fb-setup-steps ol a {
+  background: var(--bg-secondary);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--accent);
+  text-decoration: none;
+  border: 1px solid var(--border);
+}
+.fb-setup-steps ol a:hover { text-decoration: underline; }
+
+.fb-setup-label {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.fb-setup-textarea {
+  width: 100%;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  line-height: 1.55;
+  resize: vertical;
+  min-height: 180px;
+  outline: none;
+  transition: all 0.2s;
+}
+.fb-setup-textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.fb-setup-actions { margin-top: 18px; flex-wrap: wrap; }
 
 /* ============== MODAL ============== */
 .modal-overlay {
@@ -1227,7 +1396,9 @@ body::after {
   transition: all 0.25s;
   user-select: none;
   white-space: nowrap;
+  cursor: pointer;
 }
+.sync-indicator:hover { transform: translateY(-1px); }
 
 .sync-indicator .sync-dot {
   width: 8px;
@@ -1276,36 +1447,374 @@ body::after {
   100% { transform: rotate(360deg); }
 }
 
-/* ============== RESPONSIVE ============== */
+/* ============== RESPONSIVE — MAKRO MOBILE PRO ============== */
+
+/* ─── Tablet & small desktop (≤ 900px) ─── */
 @media (max-width: 900px) {
-  .app { padding: 16px 12px 60px; }
-  .check-item {
-    grid-template-columns: 32px 1fr;
-    grid-template-rows: auto auto;
-    gap: 10px;
-    padding: 12px;
-  }
-  .check-item .item-name { grid-column: 2; }
-  .check-item .item-no { grid-row: 1 / span 2; }
-  .spec-badge { grid-column: 2; justify-self: start; }
-  .status-toggle { grid-column: 2; justify-self: start; }
-  .note-btn { grid-column: 2; justify-self: start; }
-  .extra-row { grid-template-columns: 1fr; }
+  .app { padding: 14px 12px 100px; }
+  .extra-row { grid-template-columns: 1fr; gap: 14px; }
   .actions-bar { flex-direction: column; align-items: stretch; }
   .actions-info { margin-right: 0; }
   .btn { justify-content: center; }
-  .header { padding: 16px; }
-  .brand-text h1 { font-size: 15px; }
   .note-row { grid-template-columns: 1fr; gap: 5px; }
 }
 
-@media (max-width: 600px) {
-  .tab span:not(.icon) { display: none; }
-  .tab { padding: 8px 10px; }
-  .header { gap: 10px; }
-  .meta-bar { padding: 14px; }
-  .section-header { padding: 14px 16px; }
-  .check-list { padding: 4px; }
+/* ─── Mobile (≤ 720px) — รื้อใหม่ทั้งหมด ─── */
+@media (max-width: 720px) {
+
+  body { font-size: 13px; }
+
+  .app { padding: 10px 10px 110px; }
+
+  /* ── HEADER compact ── */
+  .header {
+    padding: 12px 14px;
+    gap: 10px;
+    border-radius: 14px;
+    margin-bottom: 16px;
+  }
+  .brand-logo { width: 38px; height: 38px; border-radius: 10px; }
+  .brand-logo svg { width: 22px; height: 22px; }
+  .brand-text h1 { font-size: 14px; line-height: 1.1; }
+  .brand-text .subtitle { font-size: 8.5px; letter-spacing: 0.12em; }
+  .header-actions { gap: 6px; width: 100%; justify-content: space-between; }
+  .tabs { padding: 3px; }
+  .tab { padding: 7px 12px; font-size: 12px; }
+  .tab svg { width: 13px; height: 13px; }
+  .theme-switcher { padding: 3px; gap: 4px; }
+  .theme-dot { width: 22px; height: 22px; border-radius: 6px; }
+  .sync-indicator { padding: 5px 8px; font-size: 9px; }
+  .btn-logout { padding: 5px 10px; font-size: 11px; }
+
+  /* ── META BAR — 2 col compact ── */
+  .meta-bar {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 14px;
+    margin-bottom: 16px;
+    border-radius: 14px;
+  }
+  .meta-field:nth-child(5) { grid-column: 1 / -1; }   /* inspector ทั้งแถว */
+  .meta-label { font-size: 9px; letter-spacing: 0.08em; }
+  .meta-label::before { width: 5px; height: 5px; }
+  .meta-input, .meta-select { padding: 9px 11px; font-size: 13.5px; border-radius: 9px; }
+
+  /* ── PROGRESS BAR (NEW) ─ แสดงไว้บนสุดเหนือ section 1 ── */
+  .progress-track {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px 12px;
+    margin-bottom: 12px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: var(--shadow);
+  }
+  .progress-track-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+  }
+  .progress-track-head .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+  .progress-track-head .pct {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+  .progress-bar {
+    height: 8px;
+    background: var(--bg-tertiary);
+    border-radius: 100px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid var(--border);
+  }
+  .progress-fill {
+    height: 100%;
+    display: flex;
+    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .progress-fill .seg-ok { background: var(--success); transition: flex 0.4s; }
+  .progress-fill .seg-ng { background: var(--danger); transition: flex 0.4s; }
+  .progress-mini-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .mini-stat {
+    text-align: center;
+    padding: 6px 4px;
+    background: var(--bg-tertiary);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .mini-stat .num {
+    display: block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .mini-stat .lbl {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8.5px;
+    margin-top: 3px;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+  .mini-stat.ok .num { color: var(--success); }
+  .mini-stat.ng .num { color: var(--danger); }
+  .mini-stat.empty .num { color: var(--text-secondary); }
+
+  /* ── SECTION CARD ── */
+  .section-card {
+    border-radius: 14px;
+    margin-bottom: 14px;
+    overflow: visible;
+  }
+  .section-header {
+    padding: 12px 14px;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--bg-card);
+    border-radius: 14px 14px 0 0;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  .section-number { font-size: 10px; padding: 4px 8px; }
+  .section-title { font-size: 13.5px; line-height: 1.25; }
+  .section-meta { font-size: 10px; }
+
+  /* ── CHECK LIST ── */
+  .check-list { padding: 8px; display: flex; flex-direction: column; gap: 8px; }
+
+  /* ── CHECK ITEM v2 — Card style, compact ── */
+  .check-item {
+    display: grid;
+    grid-template-columns: 38px 1fr auto;
+    grid-template-rows: auto auto;
+    column-gap: 11px;
+    row-gap: 10px;
+    padding: 12px 12px 12px 12px;
+    border-radius: 12px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    transition: all 0.25s;
+    position: relative;
+  }
+  .check-item + .check-item::before { display: none; }   /* ไม่ต้องมี separator แล้ว */
+  .check-item:hover { background: var(--bg-tertiary); }
+
+  .check-item.ok {
+    border-color: color-mix(in srgb, var(--success) 50%, transparent);
+    background: linear-gradient(135deg,
+      color-mix(in srgb, var(--success) 10%, transparent),
+      color-mix(in srgb, var(--success) 3%, var(--bg-tertiary)));
+  }
+  .check-item.ng {
+    border-color: color-mix(in srgb, var(--danger) 50%, transparent);
+    background: linear-gradient(135deg,
+      color-mix(in srgb, var(--danger) 12%, transparent),
+      color-mix(in srgb, var(--danger) 3%, var(--bg-tertiary)));
+  }
+
+  /* Number circle (large, prominent) */
+  .check-item .item-no {
+    grid-row: 1;
+    grid-column: 1;
+    width: 38px;
+    height: 38px;
+    font-size: 15px;
+    border-radius: 50%;          /* วงกลม */
+    background: var(--bg-secondary);
+    border: 1.5px solid var(--border);
+    align-self: start;
+  }
+  .check-item.ok .item-no {
+    background: var(--success);
+    color: #fff;
+    border-color: var(--success);
+    box-shadow: 0 4px 12px var(--success-glow);
+  }
+  .check-item.ng .item-no {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+    box-shadow: 0 4px 12px var(--danger-glow);
+  }
+
+  /* Name + spec inline (top right) */
+  .check-item .item-name {
+    grid-row: 1;
+    grid-column: 2;
+    align-self: center;
+    gap: 4px;
+  }
+  .check-item .item-name .name {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--text-primary);
+  }
+  .check-item .item-name .extra {
+    margin-top: 6px;
+    gap: 6px;
+  }
+  .check-item .item-input-inline {
+    padding: 5px 10px;
+    font-size: 12px;
+    width: 90px;
+  }
+
+  /* Note button — top right corner */
+  .check-item .note-btn {
+    grid-row: 1;
+    grid-column: 3;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    align-self: start;
+  }
+
+  /* Spec badge — small under name */
+  .check-item .spec-badge {
+    grid-row: 1;
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 0;
+    padding: 3px 8px;
+    font-size: 9.5px;
+    background: var(--bg-secondary);
+    align-self: end;
+    margin-top: 26px;            /* push below name */
+    line-height: 1.3;
+  }
+  .check-item .spec-badge.spec-empty { display: none; }   /* ซ่อนเมื่อไม่มี spec จริง */
+
+  /* Status toggle = full width, 2 large buttons */
+  .check-item .status-toggle {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: transparent;
+    border: none;
+    padding: 0;
+    border-radius: 0;
+  }
+  .check-item .status-btn {
+    padding: 12px 6px;
+    font-size: 13.5px;
+    font-weight: 700;
+    border-radius: 10px;
+    background: var(--bg-secondary);
+    border: 1.5px solid var(--border);
+    justify-content: center;
+    transition: all 0.2s;
+    min-height: 44px;            /* touch target */
+  }
+  .check-item .status-btn.ok:not(.active) { color: var(--text-secondary); }
+  .check-item .status-btn.ng:not(.active) { color: var(--text-secondary); }
+  .check-item .status-btn.ok.active {
+    box-shadow: 0 6px 20px var(--success-glow);
+    transform: translateY(-1px);
+  }
+  .check-item .status-btn.ng.active {
+    box-shadow: 0 6px 20px var(--danger-glow);
+    transform: translateY(-1px);
+  }
+  .check-item .status-btn .dot {
+    width: 7px; height: 7px;
+  }
+
+  /* Note area expand */
+  .check-item .note-area {
+    grid-column: 1 / -1;
+    padding: 12px;
+    margin-top: 2px;
+    border-radius: 10px;
+    background: var(--bg-secondary);
+  }
+  .note-input { font-size: 13px; padding: 9px 11px; min-height: 44px; }
+  .note-label { font-size: 9px; padding-top: 6px; }
+
+  /* ── EXTRA NOTES BOX ── */
+  .extra-row { gap: 12px; margin-bottom: 16px; }
+  .extra-box { padding: 14px 16px; border-radius: 14px; }
+  .extra-box h3 { font-size: 11.5px; margin-bottom: 10px; }
+  .extra-textarea { padding: 10px 12px; font-size: 13px; min-height: 70px; }
+
+  /* ── FLOATING ACTION BAR (sticky bottom) ── */
+  .actions-bar {
+    position: fixed;
+    left: 10px; right: 10px; bottom: 10px;
+    z-index: 30;
+    padding: 10px;
+    border-radius: 14px;
+    box-shadow: 0 -8px 30px -10px rgba(0,0,0,0.4), 0 12px 30px -10px var(--accent-glow);
+    flex-direction: row !important;
+    gap: 6px !important;
+    align-items: stretch !important;
+    background: var(--bg-card);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+  }
+  .actions-bar .actions-info { display: none; }
+  .actions-bar .btn { flex: 1; padding: 11px 8px; font-size: 11.5px; }
+  .actions-bar .btn span { display: none; }      /* hide text on tiny screens, only icons */
+  .actions-bar .btn svg { width: 18px; height: 18px; }
+  .actions-bar .btn-primary { flex: 2; }
+  .actions-bar .btn-primary span { display: inline; }  /* keep "บันทึก" text */
+
+  /* When actions-bar floats, give the section card extra bottom space */
+  #entryView { padding-bottom: 0; }
+
+  /* ── HISTORY VIEW ── */
+  .filter-bar {
+    padding: 12px;
+    gap: 8px;
+    border-radius: 14px;
+  }
+  .filter-field { min-width: calc(50% - 4px); flex: 0 0 calc(50% - 4px); }
+  .filter-bar .btn { flex: 1 1 auto; min-width: calc(50% - 4px); }
+  .history-list { grid-template-columns: 1fr; gap: 10px; }
+  .history-card { padding: 14px 16px; border-radius: 12px; }
+  .history-card-title { font-size: 14px; }
+
+  /* Modal sizing */
+  .modal { padding: 22px 18px; }
+  .modal.fb-setup { padding: 20px 16px; max-width: calc(100vw - 32px); }
+  .fb-setup-textarea { font-size: 11px; min-height: 150px; }
+
+  /* Login screen mobile */
+  .login-card { padding: 28px 22px 22px; max-width: calc(100vw - 32px); }
+  .login-input { font-size: 14px; padding: 12px 10px; }
+  .btn-login { padding: 13px; }
+}
+
+/* ─── Tiny phones (≤ 380px) ─── */
+@media (max-width: 380px) {
+  .meta-bar { grid-template-columns: 1fr; }
+  .meta-field:nth-child(5) { grid-column: 1; }
+  .check-item .status-btn { padding: 11px 4px; font-size: 12.5px; }
+  .check-item .item-name .name { font-size: 13.5px; }
 }
 
 /* ============== PRINT ============== */
@@ -1571,6 +2080,7 @@ body::after {
 
 [data-theme="arctic"] .btn-login { color: #fff; }
 [data-theme="forest"] .btn-login { color: #0b1410; }
+[data-theme="makro"] .btn-login { color: #fff; }
 
 .btn-login:hover {
   background: color-mix(in srgb, var(--accent) 88%, #000);
@@ -1705,6 +2215,7 @@ body.locked .app { visibility: hidden; }
         <div class="theme-dot industrial active" data-theme-set="industrial"></div>
         <div class="theme-dot arctic" data-theme-set="arctic"></div>
         <div class="theme-dot forest" data-theme-set="forest"></div>
+        <div class="theme-dot makro" data-theme-set="makro" title="Makro Brand"></div>
       </div>
     </div>
   </div>
@@ -1743,6 +2254,7 @@ body.locked .app { visibility: hidden; }
         <div class="theme-dot industrial active" data-theme-set="industrial" title="Industrial Dark"></div>
         <div class="theme-dot arctic" data-theme-set="arctic" title="Arctic Light"></div>
         <div class="theme-dot forest" data-theme-set="forest" title="Forest Night"></div>
+        <div class="theme-dot makro" data-theme-set="makro" title="Makro Brand"></div>
       </div>
 
       <div class="sync-indicator" id="syncIndicator" title="สถานะการเชื่อมต่อ Realtime">
@@ -1793,6 +2305,25 @@ body.locked .app { visibility: hidden; }
       <div class="meta-field">
         <label class="meta-label">ผู้ตรวจสอบ</label>
         <input class="meta-input" id="metaInspector" placeholder="ชื่อ-นามสกุล" />
+      </div>
+    </div>
+
+    <!-- PROGRESS TRACK (Mobile-prominent) -->
+    <div class="progress-track">
+      <div class="progress-track-head">
+        <span class="label">ความคืบหน้าการตรวจ</span>
+        <span class="pct" id="progressPct">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill">
+          <div class="seg-ok" id="progSegOk" style="flex:0"></div>
+          <div class="seg-ng" id="progSegNg" style="flex:0"></div>
+        </div>
+      </div>
+      <div class="progress-mini-stats">
+        <div class="mini-stat ok"><span class="num" id="mStatOk">0</span><span class="lbl">ปกติ</span></div>
+        <div class="mini-stat ng"><span class="num" id="mStatNg">0</span><span class="lbl">ไม่ปกติ</span></div>
+        <div class="mini-stat empty"><span class="num" id="mStatEmpty">23</span><span class="lbl">ค้าง</span></div>
       </div>
     </div>
 
@@ -1915,6 +2446,66 @@ body.locked .app { visibility: hidden; }
   <span id="toastText">บันทึกสำเร็จ</span>
 </div>
 
+<!-- FIREBASE SETUP MODAL -->
+<div class="modal-overlay" id="fbSetupModal">
+  <div class="modal fb-setup">
+    <div class="fb-setup-head">
+      <div class="fb-setup-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5.8 21.2L18.5 6.9 14.4 2 5.8 21.2z"></path>
+          <path d="M5.8 21.2l-1.6-1.1L3 5.5l2.8 15.7z"></path>
+          <path d="M5.8 21.2l13.4-7.3-3.6-5.6L5.8 21.2z"></path>
+        </svg>
+      </div>
+      <div>
+        <h3>ตั้งค่า Firebase Realtime Sync</h3>
+        <p class="fb-setup-sub">วาง Firebase Config เพื่อเปิดใช้งาน Realtime Sync ข้ามอุปกรณ์</p>
+      </div>
+    </div>
+
+    <div class="fb-status-row" id="fbStatusRow">
+      <span class="sync-dot"></span>
+      <span id="fbStatusText">สถานะ: ตรวจสอบ...</span>
+    </div>
+
+    <div class="fb-setup-steps">
+      <details>
+        <summary>📖 วิธีหาค่า Firebase Config</summary>
+        <ol>
+          <li>เข้า <a href="https://console.firebase.google.com" target="_blank" rel="noopener">Firebase Console</a> → สร้าง Project</li>
+          <li>กดไอคอน <code>&lt;/&gt;</code> (Web) → ตั้งชื่อ App → Register</li>
+          <li>Copy ค่า <code>firebaseConfig</code> ทั้ง object</li>
+          <li>เปิด <strong>Realtime Database</strong> → เลือก region <code>asia-southeast1</code></li>
+          <li>ตั้ง Rules ตาม <code>database.rules.json</code> (อ่านจาก README)</li>
+        </ol>
+      </details>
+    </div>
+
+    <label class="fb-setup-label">Firebase Config (JSON)</label>
+    <textarea id="fbConfigInput" class="fb-setup-textarea" rows="10" spellcheck="false" placeholder='{
+  "apiKey": "AIzaSyA...",
+  "authDomain": "your-project.firebaseapp.com",
+  "databaseURL": "https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app",
+  "projectId": "your-project",
+  "storageBucket": "your-project.appspot.com",
+  "messagingSenderId": "1234567890",
+  "appId": "1:1234567890:web:abc..."
+}'></textarea>
+
+    <div class="modal-actions fb-setup-actions">
+      <button class="btn" id="fbBtnClear" title="ลบ config ที่บันทึกไว้">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" width="14" height="14"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6"></path></svg>
+        ลบ
+      </button>
+      <button class="btn" id="fbBtnClose">ปิด</button>
+      <button class="btn btn-primary" id="fbBtnSave">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" width="14" height="14"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline></svg>
+        บันทึก &amp; เชื่อมต่อ
+      </button>
+    </div>
+  </div>
+</div>
+
 <!-- MODAL -->
 <div class="modal-overlay" id="modal">
   <div class="modal">
@@ -1982,16 +2573,39 @@ const FIREBASE_CONFIG = {
 };
 
 const FB_ROOT = 'firepump-checklist/records';   // root path ใน Realtime DB
+const FB_CFG_KEY = 'firepump_fb_config_v1';     // localStorage key สำหรับ user config
 
 let fbApp = null;
 let fbDb = null;
 let fbReady = false;
 let fbListenerAttached = false;
 let suppressNextRemote = false;   // กันการ echo loop หลัง local save
+let fbConnectedListener = null;   // เก็บ ref listener .info/connected เพื่อ detach
+let fbRootListener = null;        // เก็บ ref listener หลัก
 
 // Firebase keys ห้ามมี . # $ [ ] / — แปลงให้ปลอดภัย
 function fbKeyFromId(id) {
   return String(id).replace(/[.#$/\[\]]/g, '_');
+}
+
+// โหลด config จาก localStorage ถ้ามี — override hardcoded FIREBASE_CONFIG
+function loadEffectiveFirebaseConfig() {
+  try {
+    const stored = localStorage.getItem(FB_CFG_KEY);
+    if (stored) {
+      const cfg = JSON.parse(stored);
+      if (cfg && cfg.apiKey && cfg.databaseURL && cfg.apiKey !== 'YOUR_API_KEY') {
+        return cfg;
+      }
+    }
+  } catch (e) { console.error('[Firebase] config load error:', e); }
+  return FIREBASE_CONFIG;
+}
+
+function isConfigValid(cfg) {
+  return !!(cfg && cfg.apiKey && cfg.databaseURL
+            && cfg.apiKey !== 'YOUR_API_KEY'
+            && /^https?:\/\//.test(cfg.databaseURL));
 }
 
 function setSyncState(state, label) {
@@ -2001,6 +2615,18 @@ function setSyncState(state, label) {
   if (state) el.classList.add(state);
   const lbl = document.getElementById('syncLabel');
   if (lbl && label) lbl.textContent = label;
+
+  // อัพเดต status ใน modal ด้วย (ถ้ามี)
+  const statusRow = document.getElementById('fbStatusRow');
+  const statusText = document.getElementById('fbStatusText');
+  if (statusRow && statusText) {
+    statusRow.classList.remove('online', 'offline', 'syncing');
+    if (state) statusRow.classList.add(state);
+    const labelTH = state === 'online' ? 'เชื่อมต่อสำเร็จ · Realtime Sync ทำงาน'
+                  : state === 'syncing' ? 'กำลังเชื่อมต่อ...'
+                  : 'ออฟไลน์ · ใช้ localStorage อย่างเดียว';
+    statusText.textContent = `สถานะ: ${labelTH}`;
+  }
 }
 
 let state = {
@@ -2245,6 +2871,7 @@ function init() {
   bindEvents();
   bindLoginEvents();
   bindBackupRestore();
+  bindFbSetup();
   updateStats();
 
   // Boot Firebase realtime sync (no-op ถ้ายังไม่ได้ตั้ง config)
@@ -2289,7 +2916,7 @@ function renderItems(containerId, items) {
 
     const specHtml = item.spec !== '—'
       ? `<div class="spec-badge"><span class="spec-key">SPEC</span> ${item.spec}${item.unit ? ' ' + item.unit : ''}</div>`
-      : `<div class="spec-badge"><span class="spec-key">SPEC</span> —</div>`;
+      : `<div class="spec-badge spec-empty"><span class="spec-key">SPEC</span> —</div>`;
 
     div.innerHTML = `
       <div class="item-no">${idx + 1}</div>
@@ -2365,6 +2992,7 @@ function updateItemUI(itemId) {
 
 function updateStats() {
   const all = [...SECTION1, ...SECTION2];
+  const total = all.length;
   let ok = 0, ng = 0, empty = 0;
   all.forEach(it => {
     const s = state.items[it.id]?.status;
@@ -2375,6 +3003,116 @@ function updateStats() {
   document.getElementById('statOk').textContent = ok;
   document.getElementById('statNg').textContent = ng;
   document.getElementById('statEmpty').textContent = empty;
+
+  // Mobile progress bar
+  const mOk = document.getElementById('mStatOk');
+  const mNg = document.getElementById('mStatNg');
+  const mEmpty = document.getElementById('mStatEmpty');
+  const pct = document.getElementById('progressPct');
+  const segOk = document.getElementById('progSegOk');
+  const segNg = document.getElementById('progSegNg');
+  if (mOk) mOk.textContent = ok;
+  if (mNg) mNg.textContent = ng;
+  if (mEmpty) mEmpty.textContent = empty;
+  if (pct) pct.textContent = Math.round(((ok + ng) / total) * 100) + '%';
+  if (segOk) segOk.style.flex = String(ok);
+  if (segNg) segNg.style.flex = String(ng);
+}
+
+/* ====================================================
+   FIREBASE SETUP MODAL
+   ==================================================== */
+function openFbSetupModal() {
+  const modal = document.getElementById('fbSetupModal');
+  const ta = document.getElementById('fbConfigInput');
+  // Pre-fill ด้วย config ที่บันทึกไว้ (ถ้ามี)
+  try {
+    const stored = localStorage.getItem(FB_CFG_KEY);
+    if (stored) ta.value = JSON.stringify(JSON.parse(stored), null, 2);
+  } catch (e) {}
+  // อัพเดต status badge ใน modal
+  const indicator = document.getElementById('syncIndicator');
+  const cur = indicator.classList.contains('online') ? 'online'
+            : indicator.classList.contains('syncing') ? 'syncing' : 'offline';
+  setSyncState(cur, document.getElementById('syncLabel').textContent);
+  modal.classList.add('show');
+}
+
+function closeFbSetupModal() {
+  document.getElementById('fbSetupModal').classList.remove('show');
+}
+
+function saveFbConfig() {
+  const ta = document.getElementById('fbConfigInput');
+  const raw = ta.value.trim();
+  if (!raw) {
+    toast('กรุณาวาง Firebase Config ก่อน', 'warn');
+    return;
+  }
+  let parsed;
+  try {
+    // รองรับทั้ง JSON บริสุทธิ์ และ JS object literal
+    if (raw.startsWith('{')) {
+      // ลองแปลงเป็น JSON ก่อน
+      try {
+        parsed = JSON.parse(raw);
+      } catch (e) {
+        // ถ้าไม่ได้ — ลองอ่านเป็น JS object (เพิ่ม quotes ให้ key)
+        const fixed = raw.replace(/([{,]\s*)([a-zA-Z_$][\w$]*)\s*:/g, '$1"$2":')
+                         .replace(/,(\s*[}\]])/g, '$1');
+        parsed = JSON.parse(fixed);
+      }
+    } else {
+      throw new Error('ต้องขึ้นต้นด้วย {');
+    }
+  } catch (e) {
+    toast('JSON ไม่ถูกต้อง: ' + e.message, 'warn');
+    return;
+  }
+
+  if (!isConfigValid(parsed)) {
+    toast('Config ขาด apiKey หรือ databaseURL', 'warn');
+    return;
+  }
+
+  // ตรวจ region warning
+  if (!/asia-southeast1|asia-southeast/.test(parsed.databaseURL)) {
+    console.warn('[Firebase] databaseURL ไม่ได้อยู่ใน asia-southeast1 — อาจช้ากว่าที่ควร');
+  }
+
+  localStorage.setItem(FB_CFG_KEY, JSON.stringify(parsed));
+  toast('บันทึก config แล้ว · กำลังเชื่อมต่อ...');
+
+  // Teardown + Reinit
+  teardownFirebase();
+  setTimeout(() => {
+    initFirebase();
+    closeFbSetupModal();
+    // ถ้าเปิดอยู่ในแท็บ history → re-render
+    if (document.getElementById('historyView').classList.contains('active')) {
+      renderHistory();
+    }
+  }, 300);
+}
+
+function clearFbConfig() {
+  if (!confirm('ลบ Firebase Config ที่บันทึกไว้? ระบบจะกลับไปใช้ localStorage อย่างเดียว')) return;
+  localStorage.removeItem(FB_CFG_KEY);
+  document.getElementById('fbConfigInput').value = '';
+  teardownFirebase();
+  setSyncState('offline', 'OFFLINE');
+  toast('ลบ config แล้ว');
+}
+
+function bindFbSetup() {
+  document.getElementById('syncIndicator').addEventListener('click', openFbSetupModal);
+  document.getElementById('fbBtnClose').addEventListener('click', closeFbSetupModal);
+  document.getElementById('fbBtnSave').addEventListener('click', saveFbConfig);
+  document.getElementById('fbBtnClear').addEventListener('click', clearFbConfig);
+  // ปิด modal เมื่อกด overlay
+  document.getElementById('fbSetupModal').addEventListener('click', (e) => {
+    if (e.target.id === 'fbSetupModal') closeFbSetupModal();
+  });
 }
 
 /* ====================================================
@@ -2446,8 +3184,11 @@ function setTheme(theme) {
   const settings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
   settings.theme = theme;
   localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-  document.querySelector('meta[name="theme-color"]').setAttribute('content',
-    theme === 'arctic' ? '#f4f7fb' : theme === 'forest' ? '#0b1410' : '#0a0e1a');
+  const themeColor = theme === 'arctic' ? '#f4f7fb'
+                   : theme === 'forest' ? '#0b1410'
+                   : theme === 'makro'  ? '#fffbf2'
+                   : '#0a0e1a';
+  document.querySelector('meta[name="theme-color"]').setAttribute('content', themeColor);
 }
 
 function loadSettings() {
@@ -2459,11 +3200,33 @@ function loadSettings() {
    STORAGE — Firebase (realtime) + LocalStorage (offline cache)
    ==================================================== */
 
+// Teardown Firebase ทั้งหมด (ใช้ก่อน reinit เมื่อ user ใส่ config ใหม่)
+function teardownFirebase() {
+  try {
+    if (fbDb && fbRootListener) {
+      fbDb.ref(FB_ROOT).off('value', fbRootListener);
+    }
+    if (fbDb && fbConnectedListener) {
+      fbDb.ref('.info/connected').off('value', fbConnectedListener);
+    }
+    if (fbApp && firebase.apps && firebase.apps.length) {
+      fbApp.delete().catch(()=>{});
+    }
+  } catch (e) { console.warn('[Firebase] teardown:', e); }
+  fbApp = null;
+  fbDb = null;
+  fbReady = false;
+  fbListenerAttached = false;
+  fbRootListener = null;
+  fbConnectedListener = null;
+}
+
 // 1) Boot Firebase. ถ้า config ไม่ได้กรอก → ใช้ localStorage อย่างเดียว
 function initFirebase() {
-  // ถ้าเป็นค่า placeholder ให้ skip
-  if (!FIREBASE_CONFIG.apiKey || FIREBASE_CONFIG.apiKey === 'YOUR_API_KEY') {
-    console.warn('[Firebase] ยังไม่ได้ตั้งค่า — ใช้ localStorage โหมด offline');
+  const cfg = loadEffectiveFirebaseConfig();
+
+  if (!isConfigValid(cfg)) {
+    console.warn('[Firebase] ยังไม่ได้ตั้งค่า — ใช้ localStorage โหมด offline. กดที่ sync indicator เพื่อตั้งค่า');
     setSyncState('offline', 'OFFLINE');
     return;
   }
@@ -2473,26 +3236,32 @@ function initFirebase() {
       setSyncState('offline', 'SDK ERROR');
       return;
     }
-    fbApp = firebase.initializeApp(FIREBASE_CONFIG);
+    // ถ้ามี app เดิมอยู่ ให้ลบก่อน
+    if (firebase.apps && firebase.apps.length) {
+      try { firebase.app().delete().catch(()=>{}); } catch (e) {}
+    }
+    fbApp = firebase.initializeApp(cfg);
     fbDb = firebase.database();
     fbReady = true;
     setSyncState('syncing', 'CONNECTING');
 
     // ตรวจสถานะการเชื่อมต่อจริง
-    fbDb.ref('.info/connected').on('value', (snap) => {
+    fbConnectedListener = (snap) => {
       const connected = !!snap.val();
       if (connected) {
         setSyncState('online', 'LIVE SYNC');
       } else {
         setSyncState('offline', 'OFFLINE');
       }
-    });
+    };
+    fbDb.ref('.info/connected').on('value', fbConnectedListener);
 
     // โหลด snapshot ครั้งแรก + subscribe เพื่อ realtime updates
     attachFirebaseListener();
   } catch (err) {
     console.error('[Firebase] init error:', err);
-    setSyncState('offline', 'ERROR');
+    setSyncState('offline', 'ERROR: ' + (err.code || 'init'));
+    toast('Firebase: ' + (err.message || 'init failed'), 'warn');
   }
 }
 
@@ -2501,7 +3270,7 @@ function attachFirebaseListener() {
   if (!fbReady || fbListenerAttached) return;
   fbListenerAttached = true;
 
-  fbDb.ref(FB_ROOT).on('value', (snap) => {
+  fbRootListener = (snap) => {
     if (suppressNextRemote) {
       suppressNextRemote = false;
       return;
@@ -2519,9 +3288,11 @@ function attachFirebaseListener() {
     if (document.getElementById('historyView').classList.contains('active')) {
       renderHistory();
     }
-  }, (err) => {
+  };
+  fbDb.ref(FB_ROOT).on('value', fbRootListener, (err) => {
     console.error('[Firebase] listen error:', err);
     setSyncState('offline', 'READ ERROR');
+    toast('Firebase: อ่านไม่ได้ — ตรวจ Database Rules', 'warn');
   });
 }
 
